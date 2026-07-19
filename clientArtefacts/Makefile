@@ -1,6 +1,8 @@
 # Makefile for Stroom Auditd Collection agent
 #
 # Changelog
+# - Update 20260504, BurnAlting burn.alting@gmail.com
+#   - Add telemetry support on builds
 # - Update 20240414, BurnAlting burn.alting@gmail.com
 #   - Extend configuration changes to all current items in the configuration file
 # - Update 20231206, BurnAlting burn.alting@gmail.com
@@ -34,6 +36,9 @@ ifneq ($(SYS),)
 endif
 ifneq ($(ENV),)
 	sed -i -e "/ENVIRONMENT=/a ENVIRONMENT=\"$(ENV)\"" stroom_auditd_feeder.config
+endif
+ifneq ($(TEL),)
+	sed -i -e "/telemetry_uri=/a telemetry_uri=\"$(TEL)\"" stroom_auditd_feeder.config
 endif
 
 clean:

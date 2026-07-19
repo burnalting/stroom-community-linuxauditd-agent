@@ -33,4 +33,19 @@
 # 
 #    mySecZone="Cross Domain Capability #1 High Side Zone"
 
-
+# Telemetry Configuration
+# In the event of script issues, a message detailing the issue is sent to the centralised
+# logging facility’s telemetry service, where available.
+#
+# Variables:
+# telemetry_uri - A destination that receives agent telemetry
+# telemetry_name - The system name
+# telemetry_class - The system classification
+# telemetry_ctmo - The connection timeout value for posting the telemetry message
+# telemetry_tmo - The transaction timeout value for posting the telemetry message
+#
+# telemetry_uri="https://telemetry.example.com"
+# telemetry_name="unknown"
+# telemetry_class="Unofficial"
+# telemetry_ctmo=6
+# telemetry_tmo=10

@@ -1,3 +1,24 @@
+Release 3.1.6   - 20260503 Burn Alting
+   - Numerous code tidy-ups in primary script
+     - Convert -a and -o within if expressions to address POSIX deprecation of -a and -o within [ ]
+     - Protect cd failures
+     - Quote variables when file processing commands used (rm, find, etc)
+     - Replace the use of expr
+     - Add curl error text to post failure log messages
+     - Remove syslog log message in send_to_stroom, logs are already in agent log file
+     - Removed un-necessary variables
+     - Use mktemp for ausearch error file
+     - Correct name for sha256 header varaible (from Shar256)
+     - Improved deletion mechanisms to delete files in clean_store()
+     - Moved logmsg to be the first routine so it can be used in initial routines
+   - Fixed bug where an incorrect variable name was used (${stroom_auditd_agent}) when seting a conditional value for the packa
+ge manager to use in the VERSION variable
+   - Fixed bug when added Local Canonical Timezone - MyCanonicalTZ
+   - Fixed bug associated with ProcessorTime processing
+   - Add in Stroom agent telemetry monitoring
+   - When a disconnected transfer tar file is corrupt, leave it in place and skip to the next disconnected tar file, rather than just exiting.
+Release 3.1.5   - 20240425 Burn Alting
+   - Updated agent instructions and capability for building agent rpms
 Release 3.1.4	- 20231206 Burn Alting
    - Minor formatting changes to some files
    - Set StandardOuput/StandardError directives to redirect output of script in stroom_auditd_shutdown.service.base

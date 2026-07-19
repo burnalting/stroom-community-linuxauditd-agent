@@ -1,3 +1,5 @@
+# Release 3.1 20260504 Burn Alting, burn.alting@gmail.com
+#   - Add telemetry configuration
 # Release 2.1 20240414 Burn Alting, burn.alting@gmail.com
 #   - Support setting system and environment configuration items
 # Release 2.0 20231206 Burn Alting, burn.alting@gmail.com
@@ -12,6 +14,7 @@
 #   rpmbuild -ba --define 'dist .el7' SPECS/stroom_auditd.spec
 #   rpmbuild -ba --define 'dist .el8' SPECS/stroom_auditd.spec
 #   rpmbuild -ba --define 'dist .el9' SPECS/stroom_auditd.spec
+#   rpmbuild -ba --define 'dist .el10' SPECS/stroom_auditd.spec
 #
 # To build for a domain, eg 
 #   rpmbuild -ba --define 'dist .el6' --define '_sz .dom2' --define '_dst stroomnode.mysub.myorg' --define '_sz_verbose "Domain #2"' SPECS/stroom_auditd.spec
@@ -19,7 +22,7 @@
 #   rpmbuild -ba --define 'dist .el8' --define '_sz .dom2' --define '_dst stroomnode.mysub.myorg' --define '_sz_verbose "Domain #2"' SPECS/stroom_auditd.spec
 #   rpmbuild -ba --define 'dist .el9' --define '_sz .dom2' --define '_dst stroomnode.mysub.myorg' --define '_sz_verbose "Domain #2"' SPECS/stroom_auditd.spec
 # Can additionally add defines for system and environment as per
-#  --define '_sys "This is my system"' --define '_env "PreProduction"'
+#  --define '_sys "This is my system"' --define '_env "PreProduction"' --define '_tel telemetry_uri'
 
 
 %define dist6 %(test 0"%{dist}" = 0.el6 && echo 1 || echo 0)
@@ -28,7 +31,7 @@
 %define dist9 %(test 0"%{dist}" = 0.el9 && echo 1 || echo 0)
 
 Name: stroom_auditd_agent
-Version: 3.1.5
+Version: 3.1.6
 # Note we concatenate the domain and distribution
 Release: 0%{?_sz}%{?dist}
 Summary: This is the Stroom auditd collection agent
@@ -51,7 +54,7 @@ further format the ausearch output.
 %setup -q
 
 %build
-make %{?_smp_mflags} ARCH=%{arch_p} DIST=%{dist} DEST=%{_dst} SEC_ZONE=%{_sz_verbose} ENV=%{_env} SYS=%{_sys} all
+make %{?_smp_mflags} ARCH=%{arch_p} DIST=%{dist} DEST=%{_dst} SEC_ZONE=%{_sz_verbose} ENV=%{_env} SYS=%{_sys} TEL=%{_tel} all
 
 %install
 AUDIT_ROOT=/opt/stroom/auditd
