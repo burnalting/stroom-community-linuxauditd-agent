@@ -1,3 +1,5 @@
+Release 3.1.7   - 20270101 Burn Alting
+   - Add AUDIT_STATUS header variable to record the output of auditctl -s command so one can monitor running status of auditd
 Release 3.1.6   - 20260503 Burn Alting
    - Numerous code tidy-ups in primary script
      - Convert -a and -o within if expressions to address POSIX deprecation of -a and -o within [ ]

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Release 2.8  - 20270101 Burn Alting - burn.alting@gmail.com
+# - Add AUDIT_STATUS header variable to record the output of auditctl -s command so one can monitor running status of auditd
 # Release 2.7  - 20260503 Burn Alting - burn.alting@gmail.com
 # - Convert -a and -o within if expressions to address POSIX deprecation of -a and -o within [ ]
 # - Protect cd failures
@@ -739,6 +741,9 @@ send_to_stroom() {
     health1="STROOM_ROOT^g$(df -h $STROOM_ROOT | tail -1 | sed -e 's/ /\^g/g')"
     hostArgs+=(-H "Health0:\"${health0}\"")
     hostArgs+=(-H "Health1:\"${health1}\"")
+    # 20270101: Add AUDIT_STATUS variable
+    audit_status=$(auditctl -s | awk '{k=$1; $1=""; sub(/^ /,""); gsub(/ /,"_"); printf "%s%s=%s", s, k, $0; s=";"}')
+    hostArgs+=(-H "AuditdStatus:\"${audit_status=}\"")
     hostArgs+=(-H "Compression:GZIP")
   fi
 
