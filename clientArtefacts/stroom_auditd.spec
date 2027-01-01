@@ -1,3 +1,5 @@
+# Release 3.2 20270101 Burn Alting, burn.alting@gmail.com
+#   - Add auditd monitoring
 # Release 3.1 20260504 Burn Alting, burn.alting@gmail.com
 #   - Add telemetry configuration
 # Release 2.1 20240414 Burn Alting, burn.alting@gmail.com
@@ -31,7 +33,7 @@
 %define dist9 %(test 0"%{dist}" = 0.el9 && echo 1 || echo 0)
 
 Name: stroom_auditd_agent
-Version: 3.1.6
+Version: 3.1.7
 # Note we concatenate the domain and distribution
 Release: 0%{?_sz}%{?dist}
 Summary: This is the Stroom auditd collection agent
@@ -221,6 +223,8 @@ exit 0
 %endif
 
 %changelog
+* Fri Jan  1 2027 Burn Alting 3.1.7-0
+- Bump version to 3.1.7
 * Sun Apr 14 2024 Burn Alting 3.1.5-0
 - New configuration options added (system and environment)
 * Wed Dec 06 2023 Burn Alting 3.1.4-0
